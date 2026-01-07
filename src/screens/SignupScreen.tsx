@@ -7,6 +7,7 @@ import { Button } from '../components/Button';
 import { colors } from '../theme/colors';
 import client from '../api/client';
 import { useAuthStore } from '../store/authStore';
+import { Image } from 'react-native';
 
 export const SignupScreen = () => {
   const [name, setName] = useState('');
@@ -40,10 +41,17 @@ export const SignupScreen = () => {
         style={StyleSheet.absoluteFill}
         pointerEvents="none"
       />
-      <View style={styles.content}>
+      <View style={styles.content} >
+        <Image
+          source={require('../../assets/images/ConnectPeople_for_Trips-removebg-preview.png')}
+          style={styles.logo}
+          resizeMode="contain"
+        />
+        <View style={styles.divider} />
+
         <Text style={styles.title}>Create Account</Text>
         <Text style={styles.subtitle}>Join us to connect for trips</Text>
-        
+
         <Input
           placeholder="Full Name"
           value={name}
@@ -62,9 +70,9 @@ export const SignupScreen = () => {
           onChangeText={setPassword}
           secureTextEntry
         />
-        
+
         <Button title="Sign Up" onPress={handleSignup} loading={loading} />
-        
+
         <Button
           title="Already have an account? Login"
           onPress={() => navigation.navigate('Login')}
@@ -80,19 +88,39 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     justifyContent: 'center',
+
   },
   content: {
     padding: 20,
+    alignItems: 'center', // center horizontally
+
+  },
+  logo: {
+    width: '100%',        // full width
+    height: 250,          // adjust height as needed
+    // marginBottom: 32,     // space below image
   },
   title: {
     fontSize: 32,
     fontWeight: 'bold',
     color: 'white',
     marginBottom: 8,
+    textAlign: 'center',  // center text
+
   },
   subtitle: {
     fontSize: 16,
     color: colors.glass.textSecondary,
     marginBottom: 32,
+    textAlign: 'center',  // center text
+
   },
+  divider: {
+    width: '100%',          // length of the divider
+    height: 1,             // thickness
+    backgroundColor: colors.glass.textSecondary, // light color
+    marginVertical: 24,    // space above & below
+    alignSelf: 'center',   // center the line
+  },
+
 });

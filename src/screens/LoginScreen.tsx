@@ -7,6 +7,7 @@ import { Button } from '../components/Button';
 import { colors } from '../theme/colors';
 import client from '../api/client';
 import { useAuthStore } from '../store/authStore';
+import { Image } from 'react-native';
 
 export const LoginScreen = () => {
   const [email, setEmail] = useState('');
@@ -39,10 +40,17 @@ export const LoginScreen = () => {
         style={StyleSheet.absoluteFill}
         pointerEvents="none"
       />
+
       <View style={styles.content}>
+        <Image
+          source={require('../../assets/images/ConnectPeople_for_Trips-removebg-preview.png')}
+          style={styles.logo}
+          resizeMode="contain"
+        />
+        <View style={styles.divider} />
         <Text style={styles.title}>Welcome Back</Text>
         <Text style={styles.subtitle}>Sign in to continue</Text>
-        
+
         <Input
           placeholder="Email"
           value={email}
@@ -56,9 +64,9 @@ export const LoginScreen = () => {
           onChangeText={setPassword}
           secureTextEntry
         />
-        
+
         <Button title="Login" onPress={handleLogin} loading={loading} />
-        
+
         <Button
           title="Don't have an account? Sign Up"
           onPress={() => navigation.navigate('Signup')}
@@ -66,6 +74,7 @@ export const LoginScreen = () => {
           style={{ marginTop: 16 }}
         />
       </View>
+
     </View>
   );
 };
@@ -77,16 +86,39 @@ const styles = StyleSheet.create({
   },
   content: {
     padding: 20,
+    alignItems: 'center', // center horizontally
+  },
+  logo: {
+    width: '100%',        // full width
+    height: 250,          // adjust height as needed
+    // marginBottom: 32,     // space below image
   },
   title: {
     fontSize: 32,
     fontWeight: 'bold',
     color: 'white',
     marginBottom: 8,
+    textAlign: 'center',  // center text
   },
   subtitle: {
     fontSize: 16,
     color: colors.glass.textSecondary,
     marginBottom: 32,
+    textAlign: 'center',  // center text
+  },
+  divider: {
+    width: '60%',          // length of the divider
+    height: 1,             // thickness
+    backgroundColor: colors.glass.textSecondary, // light color
+    marginVertical: 24,    // space above & below
+    alignSelf: 'center',   // center the line
+  },
+  divider: {
+    width: '100%',          // length of the divider
+    height: 1,             // thickness
+    backgroundColor: colors.glass.textSecondary, // light color
+    marginVertical: 24,    // space above & below
+    alignSelf: 'center',   // center the line
   },
 });
+
